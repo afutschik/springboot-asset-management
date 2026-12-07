@@ -1,4 +1,4 @@
-# Springboot Asset Management
+# Spring Boot Asset Management
 
 Enterprise-grade Asset Management REST API built with Java 21 and Spring Boot 3.
 
@@ -6,28 +6,31 @@ Enterprise-grade Asset Management REST API built with Java 21 and Spring Boot 3.
 
 This project demonstrates the implementation of a modern Spring Boot backend application using enterprise development practices.
 
-The application manages technical assets and maintenance records with JWT-based authentication, role-based authorization, auditing, database migrations and automated tests.
+The application manages technical assets and maintenance records with JWT-based authentication, role-based authorization, auditing, database migrations, Docker containerization, and automated testing.
 
 ## Features
 
-- Asset management
-- Maintenance management
+- Asset Management
+- Maintenance Management
 - REST API
-- JWT authentication
-- Role-based access control (RBAC)
+- JWT Authentication
+- Role-Based Access Control (RBAC)
 - Spring Security
-- OpenAPI / Swagger documentation
+- OpenAPI / Swagger Documentation
 - Bean Validation
 - Global Exception Handling
 - DTO Layer
 - Spring Data JPA
-- Dynamic filtering with Specifications
-- Paging and Sorting
-- Flyway database migrations
+- Dynamic Filtering with Specifications
+- Pagination and Sorting
+- Flyway Database Migrations
 - Auditing (createdAt, updatedAt, createdBy, updatedBy)
-- H2 profile for development
-- Oracle profile for production
+- H2 Profile for Development
+- Oracle Profile for Production
+- Docker Support
 - Unit and Controller Tests
+
+---
 
 ## Technology Stack
 
@@ -40,29 +43,44 @@ The application manages technical assets and maintenance records with JWT-based 
 | Hibernate | 6.x |
 | Flyway | Current |
 | H2 Database | Current |
-| Oracle Database | 21c / 23c compatible |
+| Oracle Database | 21c / 23c Compatible |
 | Maven | 3.x |
 | JUnit 5 | Current |
 | Mockito | Current |
 | Swagger / OpenAPI | Current |
+| Docker | Latest |
+
+---
 
 ## Architecture
 
 ```text
-Controller
-    ↓
-Service
-    ↓
-Repository
-    ↓
-Database
+┌─────────────┐
+│ Controller  │
+└──────┬──────┘
+       │
+┌──────▼──────┐
+│   Service   │
+└──────┬──────┘
+       │
+┌──────▼──────┐
+│ Repository  │
+└──────┬──────┘
+       │
+┌──────▼──────┐
+│  Database   │
+└─────────────┘
 
 JWT Filter
-    ↓
+      │
+      ▼
 Spring Security
-    ↓
+      │
+      ▼
 Role-Based Authorization
 ```
+
+---
 
 ## Security
 
@@ -97,6 +115,8 @@ Use the token in subsequent requests:
 Authorization: Bearer eyJ...
 ```
 
+---
+
 ## Roles
 
 ### ADMIN
@@ -115,17 +135,23 @@ Can:
 - Read Assets
 - Search Assets
 
+---
+
 ## Asset Search
 
-Examples:
+Filter by status:
 
 ```http
 GET /api/assets/search?status=ACTIVE
 ```
 
+Filter by name:
+
 ```http
 GET /api/assets/search?name=Machine
 ```
+
+Filter by location:
 
 ```http
 GET /api/assets/search?location=Munich
@@ -136,6 +162,8 @@ Combined search:
 ```http
 GET /api/assets/search?status=ACTIVE&location=Munich&page=0&size=10&sort=name,asc
 ```
+
+---
 
 ## Auditing
 
@@ -148,6 +176,8 @@ The application automatically stores:
 
 using Spring Data Auditing and Spring Security.
 
+---
+
 ## Database Migrations
 
 Database schema changes are managed with Flyway.
@@ -158,30 +188,66 @@ Example migrations:
 V1__create_asset_table.sql
 V2__create_maintenance_table.sql
 V3__add_audit_columns.sql
-...
+V4__asset_status_enum.sql
+V5__add_maintenance_type.sql
+V6__add_created_updated_by.sql
 ```
+
+---
 
 ## Running the Application
 
-Build:
+### Build
 
 ```bash
 mvn clean install
 ```
 
-Run:
+### Run locally
 
 ```bash
 mvn spring-boot:run
 ```
+
+---
+
+## Docker
+
+### Build Docker Image
+
+```bash
+docker build -t springboot-asset-management .
+```
+
+### Run Docker Container
+
+```bash
+docker run -p 8080:8080 springboot-asset-management
+```
+
+The application will be available at:
+
+```text
+http://localhost:8080
+```
+
+---
 
 ## API Documentation
 
 Swagger UI:
 
 ```text
-http://localhost:8080/swagger-ui.html
+http://localhost:8080/swagger-ui/index.html
 ```
+
+OpenAPI JSON:
+
+```text
+http://localhost:8080/v3/api-docs
+```
+
+---
 
 ## Testing
 
@@ -191,11 +257,43 @@ Run all tests:
 mvn test
 ```
 
+---
+
+## Development Database
+
+H2 Console:
+
+```text
+http://localhost:8080/h2-console
+```
+
+Example JDBC URL:
+
+```text
+jdbc:h2:mem:testdb
+```
+
+---
+
+## Future Enhancements
+
+- Refresh Token Support
+- Docker Compose Setup
+- PostgreSQL Profile
+- Integration Tests with Testcontainers
+- CI/CD Pipeline using GitHub Actions
+- Cloud Deployment (Azure / AWS)
+
+---
+
 ## Author
 
-Andreas Futschik
+**Andreas Futschik**
 
 Asset Management System created as a modern Spring Boot reference project for enterprise backend development.
-=======
-# springboot-asset-management
-Enterprise Asset Management REST API built with Java 21, Spring Boot 3, JWT Security, Flyway and Oracle/H2.
+
+---
+
+## License
+
+This project is intended for educational, portfolio, and demonstration purposes.
