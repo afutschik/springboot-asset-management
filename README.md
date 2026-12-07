@@ -196,3 +196,6 @@ mvn test
 Andreas Futschik
 
 Asset Management System created as a modern Spring Boot reference project for enterprise backend development.
+=======
+# springboot-asset-management
+Enterprise Asset Management REST API built with Java 21, Spring Boot 3, JWT Security, Flyway and Oracle/H2.
